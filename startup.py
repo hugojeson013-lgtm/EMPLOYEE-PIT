@@ -6,7 +6,7 @@ import time
 import signal
 
 # Get the project directory
-PROJECT_DIR = "/vercel/share/v0-project"
+PROJECT_DIR = os.path.dirname(os.path.abspath(__file__)) # Dynamically get the directory where the script is located
 FRONTEND_DIR = os.path.join(PROJECT_DIR, "frontend")
 
 print("=" * 70)
@@ -20,7 +20,7 @@ print(f"\nWorking directory: {os.getcwd()}")
 # Install Django dependencies
 print("\n[1/5] Installing Django dependencies...")
 try:
-    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "django", "djangorestframework", "django-cors-headers"], check=True)
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", os.path.join(PROJECT_DIR, "requirements.txt")], cwd=PROJECT_DIR, check=True)
     print("✓ Django dependencies installed")
 except Exception as e:
     print(f"✗ Error installing Django dependencies: {e}")

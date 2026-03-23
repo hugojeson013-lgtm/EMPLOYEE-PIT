@@ -15,7 +15,8 @@ def main():
     
     # Install Django and required packages
     print("Installing Python dependencies...")
-    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "django", "djangorestframework", "django-cors-headers"], check=False)
+    project_root = os.path.dirname(os.path.abspath(__file__))
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", os.path.join(project_root, "requirements.txt")], cwd=project_root, check=False)
     
     # Run migrations
     print("Running database migrations...")

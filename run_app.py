@@ -28,15 +28,16 @@ def setup_backend():
     print("SETTING UP DJANGO BACKEND")
     print("="*60)
     
-    backend_dir = "/vercel/share/v0-project"
+    # Determine the project root dynamically
+    project_root = os.path.dirname(os.path.abspath(__file__))
     
     # Install dependencies
     print("\n1. Installing Python dependencies...")
-    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "django", "djangorestframework", "django-cors-headers"], check=False)
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", os.path.join(project_root, "requirements.txt")], cwd=project_root, check=False)
     
     # Run migrations
-    print("2. Running database migrations...")
-    subprocess.run([sys.executable, "manage.py", "migrate", "--run-syncdb"], cwd=backend_dir, check=False)
+    print("\n2. Running database migrations...")
+    subprocess.run([sys.executable, "manage.py", "migrate", "--run-syncdb"], cwd=project_root, check=False)
     
     print("3. Backend setup complete!")
 
@@ -46,7 +47,8 @@ def setup_frontend():
     print("SETTING UP NEXT.JS FRONTEND")
     print("="*60)
     
-    frontend_dir = "/vercel/share/v0-project/frontend"
+    project_root = os.path.dirname(os.path.abspath(__file__))
+    frontend_dir = os.path.join(project_root, "frontend")
     
     if not os.path.exists(frontend_dir):
         print(f"Frontend directory not found at {frontend_dir}")
@@ -82,18 +84,18 @@ def main():
     print("="*70)
     
     # Start backend
-    backend_dir = "/vercel/share/v0-project"
+    project_root = os.path.dirname(os.path.abspath(__file__))
     backend_process = run_command(
         [sys.executable, "manage.py", "runserver", "0.0.0.0:8000"],
-        cwd=backend_dir,
+        cwd=project_root,
         name="Django Backend (Port 8000)"
     )
     
     # Wait a bit for backend to start
     time.sleep(3)
     
-    # Start frontend
-    frontend_dir = "/vercel/share/v0-project/frontend"
+    # Start frontend (using the dynamically determined frontend_dir)
+    frontend_dir = os.path.join(project_root, "frontend")
     if os.path.exists(frontend_dir):
         if platform.system() == "Windows":
             frontend_process = run_command(

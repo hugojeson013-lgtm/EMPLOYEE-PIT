@@ -118,40 +118,40 @@ export default function EmployeesPage() {
   }
 
   return (
-    <div className="p-8 min-h-screen bg-gradient-to-br from-slate-900 via-indigo-950 to-green-900">
+    <div className="p-8 min-h-screen">
       <div className="flex items-center justify-between mb-8">
         <div>
-          <h1 className="text-4xl font-extrabold mb-2 bg-gradient-to-r from-green-400 via-blue-400 to-purple-400 bg-clip-text text-transparent drop-shadow-lg animate-gradient-x">Employees</h1>
-          <p className="text-gray-300 italic tracking-wide">Manage your organization's employees</p>
+          <h1 className="text-4xl font-extrabold mb-2 text-black">Employees</h1>
+          <p className="text-gray-600 italic tracking-wide">Manage your organization's employees</p>
         </div>
         <button
           onClick={openCreateModal}
-          className="bg-gradient-to-r from-green-500 to-blue-500 text-white px-6 py-2 rounded-xl shadow-lg hover:scale-105 hover:from-green-400 hover:to-blue-400 transition-all duration-200 font-semibold"
+          className="bg-primary text-black px-6 py-2 rounded-xl shadow-lg hover:bg-blue-400 transition-all duration-200 font-semibold"
         >
           Add Employee
         </button>
       </div>
 
       {error && (
-        <div className="bg-red-900 border border-red-700 text-red-200 px-4 py-3 rounded-lg mb-4">
+        <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg mb-4">
           {error}
         </div>
       )}
 
-      <div className="bg-slate-800/80 backdrop-blur-md rounded-2xl overflow-hidden shadow-2xl border border-green-500 border-opacity-30">
+      <div className="bg-white rounded-2xl overflow-hidden border border-green-600 border-opacity-30">
         <table className="w-full">
           <thead>
-            <tr className="border-b border-green-500 border-opacity-20 bg-slate-700">
-              <th className="px-6 py-4 text-left text-sm font-semibold text-green-400">
+            <tr className="border-b border-green-600 border-opacity-20 bg-gray-50">
+              <th className="px-6 py-4 text-left text-sm font-semibold text-black">
                 Name
               </th>
-              <th className="px-6 py-4 text-left text-sm font-semibold text-green-400">
+              <th className="px-6 py-4 text-left text-sm font-semibold text-black">
                 Department
               </th>
-              <th className="px-6 py-4 text-left text-sm font-semibold text-green-400">
+              <th className="px-6 py-4 text-left text-sm font-semibold text-black">
                 Hire Date
               </th>
-              <th className="px-6 py-4 text-right text-sm font-semibold text-green-400">
+              <th className="px-6 py-4 text-right text-sm font-semibold text-black">
                 Actions
               </th>
             </tr>
@@ -159,20 +159,20 @@ export default function EmployeesPage() {
           <tbody>
             {employeesList.length > 0 ? (
               employeesList.map((emp: Employee) => (
-                <tr key={emp.employee_id} className="border-b border-slate-700 hover:bg-gradient-to-r hover:from-green-900/60 hover:to-blue-900/60 transition-all duration-300 group cursor-pointer">
-                  <td className="px-6 py-4 text-sm text-gray-100">{emp.name}</td>
-                  <td className="px-6 py-4 text-sm text-gray-400">{getDepartmentName(emp.department)}</td>
-                  <td className="px-6 py-4 text-sm text-gray-400">{emp.hire_date}</td>
+                <tr key={emp.employee_id} className="border-b border-gray-200 hover:bg-gray-100 transition-all duration-300 group cursor-pointer">
+                  <td className="px-6 py-4 text-sm text-gray-900">{emp.name}</td>
+                  <td className="px-6 py-4 text-sm text-gray-500">{getDepartmentName(emp.department)}</td>
+                  <td className="px-6 py-4 text-sm text-gray-500">{emp.hire_date}</td>
                   <td className="px-6 py-4 text-right">
                     <button
                       onClick={() => openEditModal(emp)}
-                      className="text-green-400 hover:text-green-300 mr-4 transition"
+                      className="text-black hover:text-green-500 mr-4 transition"
                     >
                       Edit
                     </button>
                     <button
                       onClick={() => emp.employee_id && handleDelete(emp.employee_id)}
-                      className="text-red-400 hover:text-red-300 transition"
+                      className="text-red-600 hover:text-red-500 transition"
                       disabled={isLoading}
                     >
                       Delete
@@ -182,7 +182,7 @@ export default function EmployeesPage() {
               ))
             ) : (
               <tr>
-                <td colSpan={4} className="px-6 py-4 text-center text-gray-400">
+                <td colSpan={4} className="px-6 py-4 text-center text-gray-500">
                   No employees found
                 </td>
               </tr>
@@ -192,14 +192,14 @@ export default function EmployeesPage() {
       </div>
 
       {isModalOpen && (
-        <div className="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50">
-          <div className="bg-white/10 backdrop-blur-2xl rounded-2xl p-8 w-full max-w-md border border-green-400 border-opacity-40 shadow-2xl animate-fade-in">
-            <h2 className="text-xl font-bold mb-4 text-green-400">
+        <div className="fixed inset-0 bg-gray-500 bg-opacity-75 flex items-center justify-center z-50">
+          <div className="bg-white rounded-2xl p-8 w-full max-w-md border border-green-400 border-opacity-40 shadow-2xl">
+            <h2 className="text-xl font-bold mb-4 text-black">
               {editingEmployee ? 'Edit Employee' : 'Add Employee'}
             </h2>
             <form onSubmit={handleSubmit}>
               <div className="mb-4">
-                <label className="block text-sm font-medium text-gray-300 mb-1">
+                <label className="block text-sm font-medium text-gray-700 mb-1">
                   Name
                 </label>
                 <input
@@ -212,30 +212,30 @@ export default function EmployeesPage() {
                       setFormData({ ...formData, name: value });
                     }
                   }}
-                  className="w-full border border-slate-600 bg-slate-700 text-white rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500"
+                  className="w-full border border-gray-300 bg-white text-gray-900 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500"
                   required
                 />
               </div>
               <div className="mb-4">
-                <label className="block text-sm font-medium text-gray-300 mb-1">
+                <label className="block text-sm font-medium text-gray-700 mb-1">
                   Hire Date
                 </label>
                 <input
                   type="date"
                   value={formData.hire_date}
                   onChange={(e) => setFormData({ ...formData, hire_date: e.target.value })}
-                  className="w-full border border-slate-600 bg-slate-700 text-white rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500"
+                  className="w-full border border-gray-300 bg-white text-gray-900 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500"
                   required
                 />
               </div>
               <div className="mb-4">
-                <label className="block text-sm font-medium text-gray-300 mb-1">
+                <label className="block text-sm font-medium text-gray-700 mb-1">
                   Department
                 </label>
                 <select
                   value={formData.department}
                   onChange={(e) => setFormData({ ...formData, department: e.target.value })}
-                  className="w-full border border-slate-600 bg-slate-700 text-white rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500"
+                  className="w-full border border-gray-300 bg-white text-gray-900 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500"
                 >
                   <option value="">Select a department</option>
                   {departmentsList.map((dept: Department) => (
@@ -246,20 +246,20 @@ export default function EmployeesPage() {
                 </select>
               </div>
               {error && (
-                <p className="text-red-400 text-sm mb-4">{error}</p>
+                <p className="text-red-600 text-sm mb-4">{error}</p>
               )}
               <div className="flex justify-end gap-2">
                 <button
                   type="button"
                   onClick={closeModal}
-                  className="px-4 py-2 text-gray-400 hover:text-gray-300 transition"
+                  className="px-4 py-2 text-gray-600 hover:text-gray-500 transition"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 disabled:opacity-50 transition"
+                  className="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600 disabled:opacity-50 transition"
                 >
                   {isLoading ? 'Saving...' : 'Save'}
                 </button>

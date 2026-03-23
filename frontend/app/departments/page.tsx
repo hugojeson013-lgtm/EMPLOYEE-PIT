@@ -79,34 +79,34 @@ export default function DepartmentsPage() {
   }
 
   return (
-    <div className="p-8 bg-slate-900 min-h-screen">
+    <div className="p-8 min-h-screen">
       <div className="flex items-center justify-between mb-8">
         <div>
-          <h1 className="text-4xl font-bold text-green-400 mb-2">Departments</h1>
-          <p className="text-gray-400">Manage your organization's departments</p>
+          <h1 className="text-4xl font-bold text-black mb-2">Departments</h1>
+          <p className="text-gray-600">Manage your organization's departments</p>
         </div>
         <button
           onClick={openCreateModal}
-          className="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors"
+          className="bg-primary text-black px-4 py-2 rounded-lg hover:bg-blue-400 transition-colors"
         >
           Add Department
         </button>
       </div>
 
       {error && (
-        <div className="bg-red-900 border border-red-700 text-red-200 px-4 py-3 rounded-lg mb-4">
+        <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg mb-4">
           {error}
         </div>
       )}
 
-      <div className="bg-slate-800 rounded-lg overflow-hidden shadow border border-green-500 border-opacity-20">
+      <div className="bg-white rounded-lg overflow-hidden border border-green-600 border-opacity-20">
         <table className="w-full">
           <thead>
-            <tr className="border-b border-green-500 border-opacity-20 bg-slate-700">
-              <th className="px-6 py-4 text-left text-sm font-semibold text-green-400">
+            <tr className="border-b border-green-600 border-opacity-20 bg-gray-50">
+              <th className="px-6 py-4 text-left text-sm font-semibold text-black">
                 Department Name
               </th>
-              <th className="px-6 py-4 text-right text-sm font-semibold text-green-400">
+              <th className="px-6 py-4 text-right text-sm font-semibold text-black">
                 Actions
               </th>
             </tr>
@@ -114,18 +114,18 @@ export default function DepartmentsPage() {
           <tbody>
             {departmentsList.length > 0 ? (
               departmentsList.map((dept: Department) => (
-                <tr key={dept.department_id} className="border-b border-slate-700 hover:bg-slate-700 transition">
-                  <td className="px-6 py-4 text-sm text-gray-100">{dept.department_name}</td>
+                <tr key={dept.department_id} className="border-b border-gray-200 hover:bg-gray-50 transition">
+                  <td className="px-6 py-4 text-sm text-gray-900">{dept.department_name}</td>
                   <td className="px-6 py-4 text-right">
                     <button
                       onClick={() => openEditModal(dept)}
-                      className="text-green-400 hover:text-green-300 mr-4 transition"
+                      className="text-black hover:text-green-500 mr-4 transition"
                     >
                       Edit
                     </button>
                     <button
                       onClick={() => dept.department_id && handleDelete(dept.department_id)}
-                      className="text-red-400 hover:text-red-300 transition"
+                      className="text-red-600 hover:text-red-500 transition"
                       disabled={isLoading}
                     >
                       Delete
@@ -135,7 +135,7 @@ export default function DepartmentsPage() {
               ))
             ) : (
               <tr>
-                <td colSpan={2} className="px-6 py-4 text-center text-gray-400">
+                <td colSpan={2} className="px-6 py-4 text-center text-gray-500">
                   No departments found
                 </td>
               </tr>
@@ -145,39 +145,39 @@ export default function DepartmentsPage() {
       </div>
 
       {isModalOpen && (
-        <div className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50">
-          <div className="bg-slate-800 rounded-lg p-6 w-full max-w-md border border-green-500 border-opacity-30">
-            <h2 className="text-xl font-bold mb-4 text-green-400">
+        <div className="fixed inset-0 bg-gray-500 bg-opacity-75 flex items-center justify-center z-50">
+          <div className="bg-white rounded-lg p-6 w-full max-w-md border border-green-600 border-opacity-30">
+            <h2 className="text-xl font-bold mb-4 text-black">
               {editingDepartment ? 'Edit Department' : 'Add Department'}
             </h2>
             <form onSubmit={handleSubmit}>
               <div className="mb-4">
-                <label className="block text-sm font-medium text-gray-300 mb-1">
+                <label className="block text-sm font-medium text-gray-700 mb-1">
                   Department Name
                 </label>
                 <input
                   type="text"
                   value={formData.department_name}
                   onChange={(e) => setFormData({ ...formData, department_name: e.target.value })}
-                  className="w-full border border-slate-600 bg-slate-700 text-white rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500"
+                  className="w-full border border-gray-300 bg-white text-gray-900 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500"
                   required
                 />
               </div>
               {error && (
-                <p className="text-red-400 text-sm mb-4">{error}</p>
+                <p className="text-red-600 text-sm mb-4">{error}</p>
               )}
               <div className="flex justify-end gap-2">
                 <button
                   type="button"
                   onClick={closeModal}
-                  className="px-4 py-2 text-gray-400 hover:text-gray-300 transition"
+                  className="px-4 py-2 text-gray-600 hover:text-gray-500 transition"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 disabled:opacity-50 transition"
+                  className="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600 disabled:opacity-50 transition"
                 >
                   {isLoading ? 'Saving...' : 'Save'}
                 </button>

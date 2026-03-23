@@ -8,10 +8,11 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        sidebar: '#0f172a',
-        primary: '#22c55e',
+        sidebar: '#F3F4F6',
+        primary: '#82C8E5',
         accent: '#16a34a',
         success: '#10b981',
+        'pinkish-white': '#fdf2f8', // Custom color for a pinkish white
       },
     },
   },

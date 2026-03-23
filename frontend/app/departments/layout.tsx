@@ -1,4 +1,4 @@
-import Sidebar from '@/components/Sidebar'
+import Topbar from '@/components/Topbar'
 
 export default function DepartmentsLayout({
   children,
@@ -6,9 +6,9 @@ export default function DepartmentsLayout({
   children: React.ReactNode
 }) {
   return (
-    <div className="flex">
-      <Sidebar />
-      <main className="flex-1 ml-56 min-h-screen bg-gray-100">
+    <div>
+      <Topbar />
+      <main className="pt-16 min-h-screen">
         {children}
       </main>
     </div>
